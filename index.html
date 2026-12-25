@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roman Semenov — AI-Assisted Developer / Vibe Coder</title>
+  <meta name="description" content="AI-Assisted Developer / Vibe Coder. I build practical web apps, calculators, dashboards, and AI intake bots fast using Cursor, Claude Code, and modern AI workflows." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a31;
+      --card2: #17213d;
+      --text: #e8edf7;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+      --accent2: #34d399;
+      --border: #243150;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #142347 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 48px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.2px; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .topbar nav { display: flex; gap: 18px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--accent); }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(52,211,153,0.06));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.25);
+      padding: 5px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin-bottom: 12px; }
+    .hero p.lead { color: var(--muted); font-size: 17px; max-width: 760px; margin-bottom: 22px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .badge {
+      font-size: 13px; color: var(--text); background: var(--card2);
+      border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px;
+    }
+    .badge.green { border-color: rgba(52,211,153,0.4); color: #a7f3d0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      transition: 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #06101f; border-color: var(--accent); font-weight: 700; }
+    .btn.primary:hover { background: #7dd3fc; }
+
+    section { margin-bottom: 44px; }
+    .section-title { font-size: 22px; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 22px; font-size: 15px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      transition: 0.15s ease;
+    }
+    .card:hover { border-color: rgba(56,189,248,0.55); transform: translateY(-2px); }
+    .tag {
+      align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+      text-transform: uppercase; color: #bae6fd; background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.25); padding: 4px 8px; border-radius: 6px;
+    }
+    .tag.green { color: #a7f3d0; background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.3); }
+    .card h3 { font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; flex: 1; }
+    .card a.link { color: var(--accent); font-weight: 600; font-size: 14px; }
+    .card a.link:hover { text-decoration: underline; }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .panel h3 { margin-bottom: 12px; font-size: 18px; }
+    .panel ul { list-style: none; display: grid; gap: 9px; }
+    .panel li { color: var(--muted); font-size: 14.5px; padding-left: 18px; position: relative; }
+    .panel li::before {
+      content: "▹"; position: absolute; left: 0; color: var(--accent2);
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      color: var(--muted); font-size: 14px;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Roman <span>Semenov</span></div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#services">What I Build</a>
+        <a href="https://github.com/promcom77-ops" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">AI-Assisted Developer / Vibe Coder</div>
+      <h1>I build practical working web tools fast — from idea to deployed product.</h1>
+      <p class="lead">
+        Dashboards, calculators, business web apps, and AI intake bots built using Cursor, Claude Code,
+        ChatGPT, and modern AI-assisted workflows. 6+ months hands-on shipping live projects.
+      </p>
+      <div class="badges">
+        <span class="badge green">7 live projects</span>
+        <span class="badge">Cursor / Claude Code</span>
+        <span class="badge">GitHub Pages</span>
+        <span class="badge">HVAC &amp; Procurement Domain</span>
+        <span class="badge">Remote · Crypto / Payment-Agent Ready</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Live Projects</a>
+        <a class="btn" href="https://github.com/promcom77-ops" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn" href="mailto:your@email.com">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-sub">Working prototypes deployed live — click any card to open the app or repository.</p>
+
+      <div class="grid">
+        <article class="card">
+          <span class="tag">HVAC · Calculator</span>
+          <h3>PeakFlow HVAC</h3>
+          <p>AI-assisted HVAC performance and ROI calculator for heating, ventilation, and air-conditioning service businesses.</p>
+          <a class="link" href="https://promcom77-ops.github.io/peakflow-hvac/" target="_blank" rel="noopener">Open Live Demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">HVAC · ROI</span>
+          <h3>HVAC ROI Calculator</h3>
+          <p>Interactive ROI calculator to compare HVAC equipment, energy-saving options, and payback scenarios.</p>
+          <a class="link" href="https://promcom77-ops.github.io/hvac-roi-calculator/" target="_blank" rel="noopener">Open Live Demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Estimating · Business Tool</span>
+          <h3>Smetchik-Pro</h3>
+          <p>Estimate and proposal calculator for service and construction jobs, built for fast on-site or office quoting.</p>
+          <a class="link" href="https://promcom77-ops.github.io/smetchik-pro/" target="_blank" rel="noopener">Open Live Demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Dashboard · Sales</span>
+          <h3>Sales Dashboard</h3>
+          <p>Sales KPI dashboard prototype with charts and summary metrics for small-business reporting and decision-making.</p>
+          <a class="link" href="https://promcom77-ops.github.io/sales-dashboard/" target="_blank" rel="noopener">Open Live Demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Operations · Panel</span>
+          <h3>EventOps Panel</h3>
+          <p>Operations panel prototype for tracking event and service workflows, statuses, and tasks in one place.</p>
+          <a class="link" href="https://promcom77-ops.github.io/eventops-panel/" target="_blank" rel="noopener">Open Live Demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Finance · Web App</span>
+          <h3>Crypto Journal</h3>
+          <p>Trade journal web app for logging crypto trades, reviewing performance, and keeping discipline in one workspace.</p>
+          <a class="link" href="https://promcom77-ops.github.io/crypto-journal/" target="_blank" rel="noopener">Open Live Demo →</a>
+        </article>
+
+        <article class="card">
+          <span class="tag green">AI · Bot / Automation</span>
+          <h3>AI Intake Bot</h3>
+          <p>AI-assisted intake bot for collecting and qualifying service requests; prompt design and workflow automation.</p>
+          <a class="link" href="https://github.com/promcom77-ops/ai_intake_bot" target="_blank" rel="noopener">Open GitHub Repo →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">What I Can Build For You</h2>
+      <p class="section-sub">Fast, practical, AI-assisted delivery — focused on working results, not long theory.</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Web Apps &amp; Tools</h3>
+          <ul>
+            <li>Calculators and estimators for service/construction businesses</li>
+            <li>KPI dashboards and internal operations panels</li>
+            <li>Landing pages and business web prototypes</li>
+            <li>Fixing, redesigning, or improving existing web tools</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>AI &amp; Automation</h3>
+          <ul>
+            <li>AI intake bots for lead/service request collection</li>
+            <li>Prompt design and AI-assisted workflow setup</li>
+            <li>Simple integrations and data-entry automation</li>
+            <li>Turning a manual business process into a working prototype fast</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="background">
+      <h2 class="section-title">Background &amp; Work Style</h2>
+      <p class="section-sub">Business owner first, now building AI-assisted tools end-to-end.</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Domain Background</h3>
+          <ul>
+            <li>Owned and operated a small HVAC company (heating, ventilation, air conditioning)</li>
+            <li>Handled equipment and materials procurement directly with suppliers</li>
+            <li>Prepared cost estimates, selected equipment, controlled budgets and timelines</li>
+            <li>Strong understanding of service-business operations and real-world workflows</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>How I Work</h3>
+          <ul>
+            <li>Independent and comfortable wearing many hats in a startup environment</li>
+            <li>End-to-end delivery: idea → prompt workflow → UI → GitHub Pages deployment</li>
+            <li>Technical English reading confident; written English with translation tools</li>
+            <li>Remote-ready, open to long-term work and crypto/USDT or payment-agent payouts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Roman Semenov — AI-Assisted Developer / Vibe Coder</div>
+      <div>
+        <a href="https://github.com/promcom77-ops" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:promcom77@gmail.com">Email</a> ·
+        <a href="https://t.me/@stomp_er" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
